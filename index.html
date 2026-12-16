@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Redact PDF: the only page of the app. Layout only; behaviour lives in js/app.js. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>Redact PDF</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/pdf-lib.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title" id="docTitle">Redact PDF</div>
+    <div class="zoom" id="zoomCtl" hidden>
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="welcome" class="welcome">
+      <h1>Remove information from a PDF</h1>
+      <p>Open a PDF, draw black boxes over anything that should disappear, then save a new copy.</p>
+      <p>In the new copy, every page you marked is turned into a flat picture with the boxes burned in.
+        The hidden text is <strong>really gone</strong>: it can't be selected, copied, searched or uncovered.</p>
+      <p class="muted">Your file never leaves this device.</p>
+      <label class="btn primary big">
+        Open PDF
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+      </label>
+    </section>
+    <div id="pages" class="pages"></div>
+  </main>
+
+  <nav class="bottombar" id="toolbar" hidden>
+    <div class="modes" role="group" aria-label="Mode">
+      <button id="modeScroll" class="mode active">Scroll</button>
+      <button id="modeMark" class="mode">Mark</button>
+    </div>
+    <button id="undoBtn" class="btn" disabled>Undo</button>
+    <button id="saveBtn" class="btn primary">Save</button>
+  </nav>
+
+  <div id="hint" class="hint" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <div id="busy" class="overlay" hidden>
+    <div class="panel"><div class="spinner"></div><div id="busyText">Working…</div></div>
+  </div>
+
+  <div id="done" class="overlay" hidden>
+    <div class="panel">
+      <h2>Saved</h2>
+      <p id="doneText"></p>
+      <p id="checkText" class="check"></p>
+      <div class="row">
+        <button id="downloadAgain" class="btn">Download again</button>
+        <button id="shareBtn" class="btn" hidden>Share</button>
+      </div>
+      <div class="row">
+        <button id="closeDone" class="btn">Keep editing</button>
+        <label class="btn primary">Open another
+          <input type="file" id="fileInput2" accept="application/pdf,.pdf" hidden>
+        </label>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
